@@ -22,7 +22,7 @@
       "excerpt": "If a model can call tools, the tool schema is the product. Typed inputs, tight auth, and boring errors beat a clever prompt every time. That is the intern work I am doing at Zelora.",
       "tags": ["MCP", "AI Engineering", "Tooling"],
       "href": "https://www.linkedin.com/in/rivindu-ashinsa/",
-      "image": "assets/images/projects/webanalyser/webanalyser.png",
+      "image": "assets/images/projects/webanalyser/webanalyser.webp",
       "imageAlt": "Interface of an AI tooling product with structured outputs",
       "width": 1376,
       "height": 768

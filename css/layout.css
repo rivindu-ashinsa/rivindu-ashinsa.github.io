@@ -48,12 +48,13 @@
 
 .mark-text em {
   font-style: italic;
-  color: var(--forest);
+  color: var(--accent);
   font-weight: 500;
 }
 
 .pathbar {
   display: none;
+  margin: 0;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--ink-faint);
@@ -80,8 +81,8 @@
 }
 
 .icon-btn:hover {
-  border-color: var(--forest);
-  color: var(--forest);
+  border-color: var(--accent);
+  color: var(--accent);
   transform: translateY(-1px);
 }
 
@@ -112,7 +113,7 @@
   grid-area: rail;
   position: sticky;
   top: var(--mast-height);
-  height: calc(100vh - var(--mast-height));
+  height: calc(100dvh - var(--mast-height));
   overflow: auto;
   padding: 22px 16px 32px;
   border-right: 1px solid var(--rule);
@@ -122,8 +123,6 @@
 .rail-clock {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--ink-faint);
   margin: 0 10px 18px;
 }
@@ -134,9 +133,7 @@
 
 .rail-group h2 {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
   color: var(--ink-faint);
   font-weight: 500;
   margin: 0 10px 8px;
@@ -156,7 +153,7 @@
 
 .rail a .hint {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   color: var(--ink-faint);
   opacity: 0;
   transition: opacity 0.2s;
@@ -173,7 +170,7 @@
 .rail a[aria-current="page"] .hint { opacity: 1; }
 
 .rail a[aria-current="page"] {
-  box-shadow: inset 3px 0 0 var(--copper);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .stage {
@@ -201,9 +198,7 @@
 .rail-status strong {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
   color: var(--live);
   margin-bottom: 4px;
 }
@@ -222,7 +217,7 @@
 }
 
 .footer-note a { text-decoration: none; }
-.footer-note a:hover { color: var(--forest); }
+.footer-note a:hover { color: var(--accent); }
 
 .back-to-top {
   position: fixed;
@@ -231,9 +226,12 @@
   z-index: 30;
 }
 
+.back-to-top:not(.shown) { visibility: hidden; }
+
 @media (min-width: 900px) {
   .pathbar { display: block; }
   .search-chip { display: inline-flex; }
+  .search-icon { display: none; }
 }
 
 @media (max-width: 899px) {
@@ -251,7 +249,7 @@
     top: var(--mast-height);
     left: 0;
     width: min(86vw, 320px);
-    height: calc(100vh - var(--mast-height));
+    height: calc(100dvh - var(--mast-height));
     z-index: 35;
     background: var(--paper);
     transform: translateX(-105%);

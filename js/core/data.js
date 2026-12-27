@@ -2,6 +2,8 @@ import { abs } from "./paths.js";
 
 const files = [
   ["site", "data/site.json"],
+  ["daily", "data/daily.json"],
+  ["github", "data/github.json"],
   ["updates", "data/updates.json"],
   ["linkedin", "data/linkedin.json"],
   ["apps", "data/apps.json"],

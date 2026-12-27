@@ -11,10 +11,10 @@
   "location": "Western Province, Sri Lanka",
   "availability": "Open to ML / data science collaborations",
   "resume": "resume/RivinduAshinsaResumeGenAI.pdf",
-  "portrait": "me-removebg-preview.png",
-  "logo": "favicon-new.png",
+  "portrait": "assets/images/profile/rivindu-ashinsa.webp",
+  "logo": "favicon-96x96.png",
   "ogImage": "favicon.jpg",
-  "updated": "2026-09-11",
+  "updated": "2026-12-27",
   "socials": [
     { "id": "linkedin", "label": "LinkedIn", "href": "https://www.linkedin.com/in/rivindu-ashinsa/" },
     { "id": "github", "label": "GitHub", "href": "https://github.com/rivindu-ashinsa" },
@@ -27,6 +27,7 @@
         { "id": "home", "label": "Desk", "path": "", "hint": "Live briefing" },
         { "id": "updates", "label": "Updates", "path": "updates/", "hint": "Latest signal" },
         { "id": "linkedin", "label": "LinkedIn", "path": "linkedin/", "hint": "Public notes" },
+        { "id": "github", "label": "GitHub", "path": "github/", "hint": "Code activity" },
         { "id": "learning", "label": "Learning", "path": "learning/", "hint": "Deep learning log" }
       ]
     },

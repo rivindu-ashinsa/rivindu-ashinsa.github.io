@@ -1,0 +1,19 @@
+name: Daily note
+description: Publish a short note to the site
+title: "[daily] "
+body:
+  - type: markdown
+    attributes:
+      value: Put the headline in the issue title, after `[daily]`. It goes live a minute or two after you submit.
+  - type: textarea
+    id: text
+    attributes:
+      label: Text
+      description: You can drop in one image.
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      placeholder: MCP, Python

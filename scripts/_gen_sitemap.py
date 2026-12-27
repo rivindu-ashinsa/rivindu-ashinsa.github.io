@@ -1,18 +1,20 @@
 from __future__ import annotations
 
 import json
+from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://rivindu-ashinsa.github.io"
-LASTMOD = "2026-09-11"
+LASTMOD = date.today().isoformat()
 
 PAGES = [
     ("/", 1.0, "weekly"),
     ("/updates/", 0.9, "weekly"),
     ("/linkedin/", 0.8, "weekly"),
+    ("/github/", 0.7, "daily"),
     ("/apps/", 0.9, "weekly"),
     ("/suggested/", 0.7, "monthly"),
     ("/learning/", 0.8, "weekly"),
@@ -31,7 +33,7 @@ def collect_images() -> dict[str, list[tuple[str, str]]]:
     mapping: dict[str, list[tuple[str, str]]] = {loc: [] for loc, *_ in PAGES}
 
     def add(page: str, src: str | None, alt: str | None) -> None:
-        if not src:
+        if not src or src.startswith("https://"):
             return
         mapping[page].append((url_for(src), alt or "Rivindu Ashinsa portfolio image"))
 

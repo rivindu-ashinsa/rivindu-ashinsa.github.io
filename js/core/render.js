@@ -10,15 +10,16 @@ export function picture({
   sizes = "(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 360px",
   className = "",
   wrap = true,
+  frame = "",
   zoom = false
 }) {
   if (!src) return "";
   const loading = eager ? "eager" : "lazy";
   const fetchPriority = eager ? ' fetchpriority="high"' : "";
   const dims = width && height ? ` width="${width}" height="${height}"` : "";
-  const zoomAttr = zoom ? " data-zoom" : "";
+  const zoomAttr = zoom ? ' data-zoom tabindex="0" role="button"' : "";
   const img = `<img class="${className}" src="${asset(src)}" alt="${escapeHtml(alt || "")}"${dims} loading="${loading}" decoding="async"${fetchPriority} sizes="${sizes}"${zoomAttr} />`;
-  const node = wrap ? `<div class="card-media">${img}</div>` : img;
+  const node = wrap ? `<div class="card-media ${frame}">${img}</div>` : img;
   if (!caption) return node;
   return `<figure>${node}<figcaption>${escapeHtml(caption)}</figcaption></figure>`;
 }
@@ -61,10 +62,16 @@ export function bindLightbox(root = document) {
   const layer = document.getElementById("lightbox");
   if (!layer) return;
   root.querySelectorAll("[data-zoom]").forEach((img) => {
-    img.addEventListener("click", () => {
+    const open = () => {
       layer.innerHTML = `<img src="${img.src}" alt="${escapeHtml(img.alt)}" />${img.alt ? `<p class="lightbox-caption">${escapeHtml(img.alt)}</p>` : ""}`;
       layer.classList.add("open");
       layer.setAttribute("aria-hidden", "false");
+    };
+    img.addEventListener("click", open);
+    img.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      open();
     });
   });
   layer.addEventListener("click", () => {
@@ -76,5 +83,28 @@ export function bindLightbox(root = document) {
     if (event.key === "Escape" && layer.classList.contains("open")) {
       layer.click();
     }
+  });
+}
+
+/* Post links carry the id LinkedIn's embed needs, e.g. ...-activity-7212345678901234567-AbCd */
+export function linkedinActions(item) {
+  const id = item.href.match(/(activity|share|ugcPost)[-:](\d{15,})/);
+  const isPost = id || /linkedin\.com\/(posts|feed|pulse)\//.test(item.href);
+  const embed = id
+    ? `<button class="link-btn" type="button" data-embed="https://www.linkedin.com/embed/feed/update/urn:li:${id[1]}:${id[2]}">Show the post here</button>`
+    : "";
+  return `<div class="links"><a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer">${isPost ? "Read on LinkedIn" : "My LinkedIn profile"}</a>${embed}</div>`;
+}
+
+export function bindEmbeds() {
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-embed]");
+    if (!button) return;
+    const frame = document.createElement("iframe");
+    frame.className = "post-embed";
+    frame.src = button.dataset.embed;
+    frame.title = "LinkedIn post";
+    frame.allowFullscreen = true;
+    button.replaceWith(frame);
   });
 }

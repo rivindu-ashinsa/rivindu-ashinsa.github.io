@@ -1,0 +1,55 @@
+name: Publish from issue
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+concurrency:
+  group: site-content
+
+jobs:
+  publish:
+    # The repository is public, so only the owner's own issues may publish.
+    if: >-
+      github.event.issue.user.login == github.repository_owner &&
+      github.actor == github.repository_owner &&
+      github.event.issue.state == 'open' &&
+      (startsWith(github.event.issue.title, '[daily]') || startsWith(github.event.issue.title, '[linkedin]'))
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Add the entry
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_DATE: ${{ github.event.issue.created_at }}
+        run: |
+          if ! python3 scripts/publish.py issue 2> error.txt; then
+            cat error.txt
+            gh issue comment "$ISSUE_NUMBER" --body "Not published: $(tail -n 1 error.txt) Edit this issue to try again."
+            exit 1
+          fi
+          rm error.txt
+      - name: Commit and rebuild the site
+        run: |
+          git add data
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "content: publish issue $ISSUE_NUMBER"
+            git pull --rebase
+            git push
+            # Pushes made with the workflow token do not start a Pages build.
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
+          gh issue close "$ISSUE_NUMBER" --comment "Published: https://rivindu-ashinsa.github.io/updates/"

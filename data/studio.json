@@ -15,10 +15,10 @@
     "chips": ["Data Cleaning", "Exploratory Analysis", "Visualization", "Statistical Methods", "Healthcare AI"]
   },
   "identity": {
-    "photo": "me-removebg-preview.png",
+    "photo": "assets/images/profile/rivindu-ashinsa.webp",
     "photoAlt": "Portrait of Rivindu Ashinsa, machine learning engineer and data scientist",
-    "width": 483,
-    "height": 516,
+    "width": 1000,
+    "height": 1000,
     "lines": [
       "Western Province, Sri Lanka",
       "ML Engineer & Data Scientist",

@@ -21,7 +21,9 @@ export function injectSchema(page, data) {
       if (item.image) {
         images.push({
           "@type": "ImageObject",
-          contentUrl: `${site.url}/${item.image.split("/").map(encodeURIComponent).join("/")}`,
+          contentUrl: item.image.startsWith("https://")
+            ? item.image
+            : `${site.url}/${item.image.split("/").map(encodeURIComponent).join("/")}`,
           description: item.imageAlt || item.title || item.name,
           width: item.width,
           height: item.height

@@ -1,5 +1,6 @@
 import { abs } from "../core/paths.js";
-import { picture, formatDate, linkRow, tagRow, escapeHtml, bindLightbox } from "../core/render.js";
+import { picture, formatDate, linkRow, tagRow, escapeHtml, bindLightbox, linkedinActions } from "../core/render.js";
+import { renderGithub } from "../modules/github.js";
 
 const texts = [
   "parsing ECG waveforms in real time…",
@@ -37,61 +38,60 @@ function typeHero() {
   setTimeout(tick, 400);
 }
 
-function startCarousel(track) {
-  if (!track || track.children.length < 3) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const originals = [...track.children];
-  originals.slice(0, 3).forEach((node) => track.appendChild(node.cloneNode(true)));
-  let index = 0;
-  const step = () => {
-    index += 1;
-    const first = track.querySelector("figure");
-    if (!first) return;
-    const gap = parseFloat(getComputedStyle(track).gap) || 12;
-    const width = first.getBoundingClientRect().width + gap;
-    track.style.transition = "transform 0.5s ease";
-    track.style.transform = `translateX(-${index * width}px)`;
-    if (index >= originals.length) {
-      setTimeout(() => {
-        track.style.transition = "none";
-        index = 0;
-        track.style.transform = "translateX(0)";
-      }, 520);
-    }
-  };
-  setInterval(step, 2800);
+const byDate = (a, b) => b.date.localeCompare(a.date);
+
+function feedItems(data) {
+  return [
+    ...data.daily.items.map((item) => ({ ...item, group: "Daily", href: `updates/#${item.id}` })),
+    ...data.linkedin.items.map((item) => ({ ...item, group: "LinkedIn", text: item.excerpt, image: "" })),
+    ...data.updates.items.map((item) => ({ ...item, group: "Milestones", text: item.summary }))
+  ].sort(byDate);
+}
+
+function feedRow(item, full = false) {
+  const external = /^https:/.test(item.href);
+  const title = escapeHtml(item.title);
+  const linked = item.href && !(full && item.group === "Daily");
+  return `
+    <li class="feed-row" id="${escapeHtml(item.id)}">
+      <time datetime="${item.date}">${formatDate(item.date)}</time>
+      <div class="feed-body">
+        <h3>${linked ? `<a href="${escapeHtml(abs(item.href))}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${title}</a>` : title}</h3>
+        <p class="feed-text">${escapeHtml(item.text)}</p>
+        ${full && item.image ? picture({ src: item.image, alt: item.imageAlt, frame: "photo" }) : ""}
+        ${full && item.group === "Daily" ? tagRow(item.tags) : ""}
+      </div>
+      <span class="feed-kind">${item.group === "Milestones" ? escapeHtml(item.kind) : item.group}</span>
+    </li>`;
 }
 
 export function pageHome(data) {
   typeHero();
   const updates = document.getElementById("updates-mount");
   if (updates) {
-    updates.innerHTML = data.updates.items
-      .slice(0, 6)
-      .map(
-        (item) => `
-        <a class="card ticker-item" href="${abs(item.href || "updates/")}">
-          <time datetime="${item.date}">${formatDate(item.date)} · ${item.kind}</time>
-          <strong>${escapeHtml(item.title)}</strong>
-          <p>${escapeHtml(item.summary)}</p>
-        </a>`
-      )
+    updates.innerHTML = feedItems(data)
+      .filter((item) => item.group !== "LinkedIn")
+      .slice(0, 5)
+      .map((item) => feedRow(item))
       .join("");
   }
 
+  renderGithub(data.github, 6);
+
   const linkedin = document.getElementById("linkedin-mount");
   if (linkedin) {
-    linkedin.innerHTML = data.linkedin.items
+    linkedin.innerHTML = [...data.linkedin.items]
+      .sort(byDate)
       .slice(0, 3)
       .map(
         (item) => `
-        <article class="card" data-reveal>
+        <article class="card">
           ${picture({ src: item.image, alt: item.imageAlt, width: item.width, height: item.height })}
           <p class="meta">${formatDate(item.date)}</p>
           <h3>${escapeHtml(item.title)}</h3>
           <p>${escapeHtml(item.excerpt)}</p>
           ${tagRow(item.tags)}
-          <div class="links"><a href="${item.href}" target="_blank" rel="noopener noreferrer">Open on LinkedIn</a></div>
+          ${linkedinActions(item)}
         </article>`
       )
       .join("");
@@ -103,7 +103,7 @@ export function pageHome(data) {
       .slice(0, 4)
       .map(
         (item) => `
-        <article class="card" data-reveal>
+        <article class="card">
           ${picture({ src: item.image, alt: item.imageAlt, width: item.width, height: item.height })}
           <p class="meta">${item.status} · ${item.year}</p>
           <h3>${escapeHtml(item.title)}</h3>
@@ -120,7 +120,7 @@ export function pageHome(data) {
       .slice(0, 6)
       .map(
         (item) => `
-        <article class="card" data-reveal>
+        <article class="card">
           <p class="meta">${escapeHtml(item.category)}</p>
           <h3><a href="${item.href}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.name)}</a></h3>
           <p>${escapeHtml(item.why)}</p>
@@ -135,7 +135,7 @@ export function pageHome(data) {
       .slice(0, 3)
       .map(
         (item) => `
-        <article class="card" data-reveal>
+        <article class="card">
           <header>
             <p class="meta">${escapeHtml(item.track)} · ${formatDate(item.date)}</p>
             <span class="status ${item.status}">${item.status}</span>
@@ -150,32 +150,47 @@ export function pageHome(data) {
 
 export function pageUpdates(data) {
   const root = document.getElementById("feed");
+  const filters = document.getElementById("filters");
   if (!root) return;
-  root.innerHTML = data.updates.items
-    .map(
-      (item) => `
-      <article class="card" data-reveal>
-        <p class="meta">${formatDate(item.date)} · ${item.kind}</p>
-        <h2><a href="${abs(item.href || "")}">${escapeHtml(item.title)}</a></h2>
-        <p>${escapeHtml(item.summary)}</p>
-      </article>`
-    )
+  const items = feedItems(data);
+  const groups = ["All", ...["Daily", "LinkedIn", "Milestones"].filter((group) => items.some((item) => item.group === group))];
+  const draw = (group) => {
+    root.innerHTML = items
+      .filter((item) => group === "All" || item.group === group)
+      .map((item) => feedRow(item, true))
+      .join("");
+  };
+  filters.innerHTML = groups
+    .map((group, i) => `<button class="filter${i === 0 ? " active" : ""}" data-filter="${group}" type="button">${group}</button>`)
     .join("");
+  filters.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-filter]");
+    if (!btn) return;
+    filters.querySelectorAll(".filter").forEach((node) => node.classList.toggle("active", node === btn));
+    draw(btn.dataset.filter);
+  });
+  draw("All");
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
+export function pageGithub(data) {
+  renderGithub(data.github, 9);
 }
 
 export function pageLinkedin(data) {
   const root = document.getElementById("feed");
   if (!root) return;
-  root.innerHTML = data.linkedin.items
+  root.innerHTML = [...data.linkedin.items]
+    .sort(byDate)
     .map(
       (item) => `
-      <article class="card" data-reveal>
+      <article class="card">
         ${picture({ src: item.image, alt: item.imageAlt, width: item.width, height: item.height, sizes: "(max-width: 720px) 92vw, 520px" })}
         <p class="meta">${formatDate(item.date)}</p>
         <h2>${escapeHtml(item.title)}</h2>
         <p>${escapeHtml(item.excerpt)}</p>
         ${tagRow(item.tags)}
-        <div class="links"><a href="${item.href}" target="_blank" rel="noopener noreferrer">Read on LinkedIn</a></div>
+        ${linkedinActions(item)}
       </article>`
     )
     .join("");
@@ -187,7 +202,7 @@ export function pageApps(data) {
   root.innerHTML = data.apps.items
     .map(
       (item) => `
-      <article class="card" data-reveal>
+      <article class="card">
         ${picture({ src: item.image, alt: item.imageAlt, width: item.width, height: item.height, sizes: "(max-width: 720px) 92vw, 480px" })}
         <p class="meta">${item.status} · ${item.year} · ${escapeHtml(item.role)}</p>
         <h2>${escapeHtml(item.title)}</h2>
@@ -239,7 +254,7 @@ export function pageLearning(data) {
   root.innerHTML = data.learning.items
     .map(
       (item) => `
-      <article class="card journal" data-reveal>
+      <article class="card journal">
         <header>
           <p class="meta">${escapeHtml(item.track)} · ${formatDate(item.date)}</p>
           <span class="status ${item.status}">${item.status}</span>
@@ -281,10 +296,9 @@ export function pageWork(data) {
             .join("")}
         </div>
       </div>
-      <div style="grid-column:1/-1">
+      <div style="grid-column:1/-1;min-width:0">
         <p class="meta">How the system looks</p>
-        <div class="gallery-viewport">
-        <div class="gallery-track" id="sdgp-carousel-track">
+        <div class="gallery-track" tabindex="0" role="group" aria-label="Cognivus Labs screens">
           ${featured.gallery
             .map(
               (shot) => `
@@ -295,7 +309,6 @@ export function pageWork(data) {
             )
             .join("")}
         </div>
-        </div>
       </div>
     </article>`
     : "";
@@ -303,7 +316,7 @@ export function pageWork(data) {
   const cards = rest
     .map(
       (item) => `
-      <article class="card case-file" data-category="${item.category}" data-reveal>
+      <article class="card case-file" data-category="${item.category}">
         ${picture({ src: item.image, alt: item.imageAlt, width: item.width, height: item.height })}
         <p class="meta">${escapeHtml(item.tag)}</p>
         <h3>${escapeHtml(item.title)}</h3>
@@ -315,7 +328,6 @@ export function pageWork(data) {
     .join("");
 
   root.innerHTML = featuredHtml + `<div class="grid-3" id="case-grid">${cards}</div>`;
-  startCarousel(document.getElementById("sdgp-carousel-track"));
   bindLightbox(root);
 
   if (filters) {
@@ -339,15 +351,15 @@ export function pageStudio(data) {
   if (!root) return;
   root.innerHTML = `
     <div class="grid-2">
-      <article class="card" data-reveal>
-        <p class="kicker"><span class="idx">01</span> Profile</p>
+      <article class="card">
+        <p class="kicker">Profile</p>
         <h2>${escapeHtml(about.about.headline)}</h2>
         ${about.about.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
         <ul class="value-list">${about.about.values.map((v) => `<li>${escapeHtml(v)}</li>`).join("")}</ul>
         ${tagRow(about.about.chips)}
       </article>
       <div>
-        <article class="card id-card" data-reveal>
+        <article class="card id-card">
           ${picture({
             src: about.identity.photo,
             alt: about.identity.photoAlt,
@@ -363,7 +375,7 @@ export function pageStudio(data) {
             <ul>${about.identity.lines.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
           </div>
         </article>
-        <article class="card" data-reveal style="margin-top:16px">
+        <article class="card" style="margin-top:16px">
           <p class="meta">Education log</p>
           ${about.education
             .map(
@@ -379,11 +391,11 @@ export function pageStudio(data) {
       </div>
     </div>
     <section class="band" style="margin-top:36px">
-      <p class="kicker"><span class="idx">02</span> Currently building</p>
+      <p class="kicker">Currently building</p>
       ${about.experience
         .map(
           (job) => `
-          <article class="card" data-reveal>
+          <article class="card">
             <p class="meta">${escapeHtml(job.time)} · <span class="chip chip-live">${job.status}</span></p>
             <h2>${escapeHtml(job.title)}</h2>
             <p>${escapeHtml(job.company)}</p>
@@ -394,12 +406,12 @@ export function pageStudio(data) {
         .join("")}
     </section>
     <section>
-      <p class="kicker"><span class="idx">03</span> Stack</p>
+      <p class="kicker">Stack</p>
       <div class="grid-3">
         ${about.skills
           .map(
             (group) => `
-            <article class="card" data-reveal>
+            <article class="card">
               <h3>${escapeHtml(group.title)}</h3>
               <ul class="stack-list">${group.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
             </article>`
@@ -416,8 +428,8 @@ export function pageCredentials(data) {
   const certs = data.credentials.certifications
     .map(
       (item) => `
-      <article class="card" data-reveal>
-        ${picture({ src: item.image, alt: item.imageAlt, width: item.width, height: item.height, sizes: "(max-width: 720px) 92vw, 340px" })}
+      <article class="card">
+        ${picture({ src: item.image, alt: item.imageAlt, width: item.width, height: item.height, frame: "whole", zoom: true, sizes: "(max-width: 720px) 92vw, 340px" })}
         <h3>${escapeHtml(item.title)}</h3>
         <p>${escapeHtml(item.summary)}</p>
         <p class="meta">${escapeHtml(item.issuer)}</p>
@@ -427,8 +439,8 @@ export function pageCredentials(data) {
   const ach = data.credentials.achievements
     .map(
       (item) => `
-      <article class="card" data-reveal>
-        ${item.image ? picture({ src: item.image, alt: item.imageAlt, width: item.width, height: item.height }) : ""}
+      <article class="card">
+        ${item.image ? picture({ src: item.image, alt: item.imageAlt, width: item.width, height: item.height, frame: "photo", zoom: true }) : ""}
         <h3>${escapeHtml(item.title)}</h3>
         <p>${escapeHtml(item.summary)}</p>
         <p class="meta">${escapeHtml(item.meta)}</p>
@@ -442,6 +454,7 @@ export function pageCredentials(data) {
     <h2>Log</h2>
     <div class="grid-3">${ach}</div>
   `;
+  bindLightbox(root);
 }
 
 export function pageContact(data) {

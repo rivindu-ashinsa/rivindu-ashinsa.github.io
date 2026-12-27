@@ -39,7 +39,7 @@ export function renderChrome(site, pageId) {
         Search the atlas
         <kbd>${shortcut}</kbd>
       </button>
-      <button class="icon-btn" type="button" data-open-command aria-label="Search">
+      <button class="icon-btn search-icon" type="button" data-open-command aria-label="Search">
         ${svg.search}
       </button>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme">
@@ -88,6 +88,9 @@ export function renderChrome(site, pageId) {
     top.innerHTML = svg.up;
     top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     document.body.appendChild(top);
+    const update = () => top.classList.toggle("shown", window.scrollY > 600);
+    window.addEventListener("scroll", update, { passive: true });
+    update();
   }
 
   window.setInterval(() => {

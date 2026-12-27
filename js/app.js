@@ -1,12 +1,14 @@
 import { loadAllData } from "./core/data.js";
 import { renderChrome } from "./core/chrome.js";
 import { injectSchema } from "./core/seo.js";
-import { initTheme, initNav, initReveal } from "./modules/chrome-ui.js";
+import { initTheme, initNav } from "./modules/chrome-ui.js";
+import { bindEmbeds } from "./core/render.js";
 import { initCommand } from "./modules/command.js";
 import {
   pageHome,
   pageUpdates,
   pageLinkedin,
+  pageGithub,
   pageApps,
   pageSuggested,
   pageLearning,
@@ -23,6 +25,7 @@ const routes = {
   home: pageHome,
   updates: pageUpdates,
   linkedin: pageLinkedin,
+  github: pageGithub,
   apps: pageApps,
   suggested: pageSuggested,
   learning: pageLearning,
@@ -39,9 +42,9 @@ try {
   injectSchema(page, data);
   initNav();
   initCommand(data);
+  bindEmbeds();
   const render = routes[page];
   if (render) render(data);
-  initReveal();
 } catch (error) {
   const stage = document.getElementById("stage");
   if (stage) {

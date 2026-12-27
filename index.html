@@ -9,12 +9,12 @@
 	<meta name="author" content="Rivindu Ashinsa" />
 	<meta name="robots" content="index, follow" />
 	<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-	<meta name="theme-color" content="#1f4d3a" />
+	<meta name="theme-color" content="#100c0a" />
 	<meta name="application-name" content="Rivindu Ashinsa Atlas" />
 	<meta name="google-site-verification" content="googleeff5fdce55400274.html" />
 	<link rel="canonical" href="https://rivindu-ashinsa.github.io/" />
 	<link rel="alternate" hreflang="en" href="https://rivindu-ashinsa.github.io/" />
-	<link rel="icon" href="favicon.ico?v=20260911" type="image/x-icon" />
+	<link rel="icon" href="favicon.ico?v=20261227" type="image/x-icon" />
 	<link rel="apple-touch-icon" href="favicon-180x180.png" />
 	<link rel="manifest" href="manifest.webmanifest" />
 	<link rel="preload" href="data/site.json" as="fetch" crossorigin />
@@ -77,41 +77,37 @@
 		<main class="stage" id="stage">
 			<div class="wrap">
 				<section class="hero" aria-label="Introduction">
-					<div data-reveal>
-						<p class="kicker"><span class="idx">00</span> Machine learning engineer · data scientist</p>
+					<svg class="hero-trace" viewBox="0 0 1000 500" preserveAspectRatio="none" fill="none" aria-hidden="true">
+						<path vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="1.5" d="M0 110H120q12-18 24 0h16l8 12 12-88 14 118 10-42h22q18-30 36 0H420q12-18 24 0h16l8 12 12-88 14 118 10-42h22q18-30 36 0H720q12-18 24 0h16l8 12 12-88 14 118 10-42h22q18-30 36 0H1000" />
+					</svg>
+					<img class="hero-photo" src="assets/images/profile/rivindu-ashinsa.webp" width="1000" height="1000" alt="Portrait of Rivindu Ashinsa" fetchpriority="high" />
+					<div class="hero-copy">
+						<p class="kicker">Machine learning engineer and data scientist</p>
 						<h1>Rivindu<br />Ashinsa</h1>
 						<p class="hero-lede">I build the ML systems inside real-time healthcare monitors — turning raw ECG and SpO2 waveforms into clinical decisions a doctor can act on.</p>
-						<p class="hero-type" id="typing" aria-live="polite"></p>
+						<p class="hero-type" id="typing" aria-hidden="true"></p>
 						<div class="cta-row">
 							<a class="btn btn-solid" href="work/">View case files</a>
-							<a class="btn btn-line" href="contact/">Open a channel</a>
+							<a class="btn btn-line" href="contact/">Contact me</a>
 							<a class="btn btn-ghost" href="resume/RivinduAshinsaResumeGenAI.pdf" download>Download CV</a>
 						</div>
 					</div>
-					<aside class="card vitals" data-reveal aria-label="Quick facts">
-						<header>
-							<span>Live readout</span>
-							<span class="status">Desk open</span>
-						</header>
-						<dl>
-							<div><dt>Projects shipped</dt><dd>05</dd></div>
-							<div><dt>Certifications</dt><dd>03</dd></div>
-							<div><dt>Hackathon top-10s</dt><dd>02</dd></div>
-							<div><dt>Based in</dt><dd>Sri Lanka</dd></div>
-						</dl>
-					</aside>
 				</section>
+				<dl class="facts">
+					<div><dt>projects shipped</dt><dd>5</dd></div>
+					<div><dt>certifications</dt><dd>3</dd></div>
+					<div><dt>hackathon top-10s</dt><dd>2</dd></div>
+				</dl>
 
 				<section class="band" id="updates" aria-labelledby="updates-title">
 					<div class="section-head">
 						<div>
-							<p class="kicker"><span class="idx">01</span> Latest signal</p>
 							<h2 id="updates-title">Latest updates</h2>
-							<p class="lede">What shipped, what I am studying, and what went public — newest first.</p>
+							<p class="lede">Daily notes, releases and milestones, newest first.</p>
 						</div>
 						<a class="more" href="updates/">Full log →</a>
 					</div>
-					<div class="ticker" id="updates-mount" aria-live="polite"><p class="muted">Loading the desk…</p></div>
+					<ol class="feed" id="updates-mount"></ol>
 					<noscript>
 						<ul>
 							<li>Atlas desk — new portfolio architecture</li>
@@ -121,10 +117,20 @@
 					</noscript>
 				</section>
 
+				<section class="band" id="github" aria-labelledby="github-title">
+					<div class="section-head">
+						<div>
+							<h2 id="github-title">GitHub activity</h2>
+							<p class="lede" id="github-total"></p>
+						</div>
+						<a class="more" href="github/">All activity →</a>
+					</div>
+					<div id="github-mount"></div>
+				</section>
+
 				<section class="band" id="linkedin" aria-labelledby="linkedin-title">
 					<div class="section-head">
 						<div>
-							<p class="kicker"><span class="idx">02</span> Public notes</p>
 							<h2 id="linkedin-title">LinkedIn posts</h2>
 						</div>
 						<a class="more" href="linkedin/">All notes →</a>
@@ -135,7 +141,6 @@
 				<section class="band" id="apps" aria-labelledby="apps-title">
 					<div class="section-head">
 						<div>
-							<p class="kicker"><span class="idx">03</span> Shipped</p>
 							<h2 id="apps-title">My apps</h2>
 						</div>
 						<a class="more" href="apps/">All apps →</a>
@@ -146,7 +151,6 @@
 				<section class="band" id="suggested" aria-labelledby="suggested-title">
 					<div class="section-head">
 						<div>
-							<p class="kicker"><span class="idx">04</span> Toolbox</p>
 							<h2 id="suggested-title">Suggested apps</h2>
 						</div>
 						<a class="more" href="suggested/">Full stack →</a>
@@ -157,7 +161,6 @@
 				<section class="band" id="learning" aria-labelledby="learning-title">
 					<div class="section-head">
 						<div>
-							<p class="kicker"><span class="idx">05</span> Deep learning</p>
 							<h2 id="learning-title">Learning log</h2>
 							<p class="lede">A public notebook of ECG models, forecasting, MCP tooling, and retrieval — the work behind Cognivus and the internship.</p>
 						</div>

@@ -1,7 +1,11 @@
 import { abs } from "../core/paths.js";
+import { escapeHtml } from "../core/render.js";
 
 function flatten(data) {
   const records = [];
+  data.daily.items.forEach((item) => {
+    records.push({ title: item.title, hint: "Daily note", href: abs(`updates/#${item.id}`) });
+  });
   data.updates.items.forEach((item) => {
     records.push({ title: item.title, hint: "Update", href: abs(item.href || "updates/") });
   });
@@ -42,7 +46,7 @@ export function initCommand(data) {
     list.innerHTML = hits
       .map(
         (item, index) =>
-          `<li><a class="${index === 0 ? "active" : ""}" href="${item.href}"><span>${item.title}</span><small>${item.hint}</small></a></li>`
+          `<li><a class="${index === 0 ? "active" : ""}" href="${item.href}"><span>${escapeHtml(item.title)}</span><small>${item.hint}</small></a></li>`
       )
       .join("") || `<li><button type="button">No matches</button></li>`;
   };

@@ -9,7 +9,9 @@ Live: [rivindu-ashinsa.github.io](https://rivindu-ashinsa.github.io/)
 ```
 data/                 content (edit here)
   site.json           identity, nav, socials
-  updates.json        latest updates
+  updates.json        milestones
+  daily.json          daily notes
+  github.json         contributions and repos (generated)
   linkedin.json       public notes
   apps.json           shipped apps
   suggested.json      recommended tools
@@ -25,7 +27,7 @@ js/
   modules/            theme, nav, command palette
   pages/              one renderer per channel
 
-updates/  linkedin/  apps/  suggested/  learning/
+updates/  linkedin/  github/  apps/  suggested/  learning/
 work/     studio/    credentials/  contact/
 ```
 
@@ -51,12 +53,27 @@ python -m http.server 8000
 
 Open http://localhost:8000
 
+## Publishing
+
+Open a new issue on GitHub (the phone app works) and pick **Daily note** or
+**LinkedIn post**. A workflow adds it to the site and closes the issue. Only
+issues opened by the repository owner are published.
+
+From the terminal:
+
+```bash
+python scripts/publish.py daily "Title" "What happened today" --tags "MCP, Python"
+python scripts/publish.py linkedin "Title" "Opening lines" --url https://www.linkedin.com/posts/...
+```
+
+GitHub activity refreshes every night. To refresh it by hand, run `python scripts/fetch_github.py`.
+
 ## Editing content
 
 Change the matching file in `data/`. Examples:
 
 - New update → `data/updates.json`
-- New LinkedIn note → `data/linkedin.json` (replace `href` with the real post URL when you have one)
+- New LinkedIn note → `data/linkedin.json` (`href` is the post link)
 - New app → `data/apps.json`
 - Learning entry → `data/learning.json`
 

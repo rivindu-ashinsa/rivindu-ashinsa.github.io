@@ -1,25 +1,25 @@
-/* Atlas tokens — professional studio desk */
+/* Atlas tokens: warm studio light, taken from the portrait */
 :root {
-  --paper: #f3efe6;
-  --paper-2: #ebe6db;
-  --ink: #1c1b16;
-  --ink-soft: #4a463c;
-  --ink-faint: #7a7468;
-  --rule: rgba(28, 27, 22, 0.12);
-  --rule-strong: rgba(28, 27, 22, 0.28);
-  --forest: #1f4d3a;
-  --forest-deep: #163628;
-  --moss: #3d7a5c;
-  --copper: #b85c38;
-  --copper-soft: rgba(184, 92, 56, 0.12);
-  --live: #2f6f4e;
-  --card: #fbf8f1;
-  --card-ink: #1c1b16;
-  --shadow: 0 18px 40px rgba(28, 27, 22, 0.08);
-  --rail-width: 248px;
+  --paper: #f7f5f3;
+  --paper-2: #edeae6;
+  --ink: #1d1713;
+  --ink-soft: #514740;
+  --ink-faint: #746960;
+  --rule: rgba(29, 23, 19, 0.12);
+  --rule-strong: rgba(29, 23, 19, 0.28);
+  --accent: #96480f;
+  --on-accent: #fffaf5;
+  --live: #1c7364;
+  --card: #ffffff;
+  --shadow: 0 1px 2px rgba(29, 23, 19, 0.05), 0 10px 28px rgba(29, 23, 19, 0.05);
+  --heat-0: #e8e4df;
+  --heat-1: #f0c79a;
+  --heat-2: #dd944b;
+  --heat-3: #b1601d;
+  --heat-4: #74380c;
+  --rail-width: 232px;
   --mast-height: 64px;
-  --radius: 14px;
-  --radius-sm: 8px;
+  --radius: 16px;
   --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
   --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -28,43 +28,45 @@
 }
 
 html[data-theme="dark"] {
-  --paper: #121410;
-  --paper-2: #181b16;
-  --ink: #efe9dc;
-  --ink-soft: #c4bbaa;
-  --ink-faint: #8d8778;
-  --rule: rgba(239, 233, 220, 0.1);
-  --rule-strong: rgba(239, 233, 220, 0.22);
-  --forest: #7dcea0;
-  --forest-deep: #b7e4c7;
-  --moss: #95d5b2;
-  --copper: #e09a74;
-  --copper-soft: rgba(224, 154, 116, 0.14);
-  --live: #7dcea0;
-  --card: #1a1e19;
-  --card-ink: #efe9dc;
-  --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --paper: #100c0a;
+  --paper-2: #17110d;
+  --ink: #f4ebe1;
+  --ink-soft: #cbbdad;
+  --ink-faint: #9c8d7c;
+  --rule: rgba(244, 235, 225, 0.1);
+  --rule-strong: rgba(244, 235, 225, 0.24);
+  --accent: #f0a35a;
+  --on-accent: #1b1009;
+  --live: #63c7b2;
+  --card: #1a1410;
+  --shadow: none;
+  --heat-0: #2a211a;
+  --heat-1: #5f3817;
+  --heat-2: #9a5a20;
+  --heat-3: #d6832f;
+  --heat-4: #ffc07c;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   html:not([data-theme]) {
-    --paper: #121410;
-    --paper-2: #181b16;
-    --ink: #efe9dc;
-    --ink-soft: #c4bbaa;
-    --ink-faint: #8d8778;
-    --rule: rgba(239, 233, 220, 0.1);
-    --rule-strong: rgba(239, 233, 220, 0.22);
-    --forest: #7dcea0;
-    --forest-deep: #b7e4c7;
-    --moss: #95d5b2;
-    --copper: #e09a74;
-    --copper-soft: rgba(224, 154, 116, 0.14);
-    --live: #7dcea0;
-    --card: #1a1e19;
-    --card-ink: #efe9dc;
-    --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    --paper: #100c0a;
+    --paper-2: #17110d;
+    --ink: #f4ebe1;
+    --ink-soft: #cbbdad;
+    --ink-faint: #9c8d7c;
+    --rule: rgba(244, 235, 225, 0.1);
+    --rule-strong: rgba(244, 235, 225, 0.24);
+    --accent: #f0a35a;
+    --on-accent: #1b1009;
+    --live: #63c7b2;
+    --card: #1a1410;
+    --shadow: none;
+    --heat-0: #2a211a;
+    --heat-1: #5f3817;
+    --heat-2: #9a5a20;
+    --heat-3: #d6832f;
+    --heat-4: #ffc07c;
     color-scheme: dark;
   }
 }

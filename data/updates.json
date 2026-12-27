@@ -3,6 +3,15 @@
   "lede": "A running log of what shipped, what I am studying, and what went public. Newest first.",
   "items": [
     {
+      "id": "upd-2026-12-27-redesign",
+      "date": "2026-12-27",
+      "kind": "site",
+      "title": "New look, daily notes and GitHub activity",
+      "summary": "Redesigned the site and added a feed for daily notes and LinkedIn posts, plus a GitHub activity page.",
+      "href": "",
+      "page": "home"
+    },
+    {
       "id": "upd-2026-09-11-atlas",
       "date": "2026-09-11",
       "kind": "site",
